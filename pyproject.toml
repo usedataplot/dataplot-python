@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "usedataplot"
+description = "The DataPlot SDK for Python: product analytics with privacy rules built in"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+keywords = ["analytics", "product-analytics", "privacy", "gdpr", "dataplot"]
+classifiers = ["Programming Language :: Python :: 3", "Typing :: Typed"]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/usedataplot/dataplot-python"
+Changelog = "https://github.com/usedataplot/dataplot-python/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/usedataplot/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/usedataplot"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["tests/protocol"]
+
+[tool.ruff.lint]
+# Whatever goes wrong in here must not reach the app that uses it.
+ignore = ["BLE001"]
