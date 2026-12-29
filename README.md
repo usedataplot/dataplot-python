@@ -28,7 +28,7 @@
 ## Install
 
 ```sh
-pip install "usedataplot @ git+https://github.com/usedataplot/dataplot-python@v0.1.0"
+pip install "usedataplot @ git+https://github.com/usedataplot/dataplot-python@v0.1.1"
 ```
 
 The same line works in `requirements.txt`, without `pip install` and the quotes.
